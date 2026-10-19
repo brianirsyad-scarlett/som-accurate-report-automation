@@ -3,7 +3,7 @@
 The local Accurate routine (Data\Report\Sales\Accurate Report 2025) on GitHub Actions:
 
 1. Log in to Accurate Online and download the *Delivery Order Detail* report
-   (report 10600) for the previous and current month, saved as
+   (report 12100) for the previous and current month, saved as
    `<MM>. BBL Aura WhiteInc Sales.xlsx` in
    `gs://bucket_som/sales_parquet/raw/primary/accurate/source/<year>/`.
 2. Rebuild `Accurate <year>.xlsx` (table `Accurate_<year>`) from that year's

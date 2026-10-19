@@ -35,7 +35,7 @@ import build_accurate_report as B
 BUCKET = "bucket_som"
 PREFIX = "sales_parquet/raw/primary/accurate"
 SOURCE_PREFIX = f"{PREFIX}/source"
-REPORT_ID = "10600"
+REPORT_ID = "12100"   # Delivery Order Detail; was 10600 until the 2026-10 report update
 PLAN_ID = "DeliveryOrderDetailReport"
 FILE_SUFFIX = ". BBL Aura WhiteInc Sales.xlsx"
 FROZEN_YEAR = 2025

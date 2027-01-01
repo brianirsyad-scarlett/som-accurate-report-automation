@@ -52,7 +52,10 @@ def main(argv=None) -> int:
         start = dt.date(year, month, 1)
         end = min(dt.date(year, month, calendar.monthrange(year, month)[1]), today)
         data = client.run_report_xlsx(P.REPORT_ID, P.PLAN_ID, start.strftime("%d/%m/%Y"), end.strftime("%d/%m/%Y"))
-        target = args.dir / f"{month:02d}{P.FILE_SUFFIX}"
+        # All years share this folder: 2026 keeps "MM.", later years need the year in
+        # the name (2027-01-01: January 2027 overwrote January 2026).
+        prefix = f"{month:02d}" if year == P.FROZEN_YEAR + 1 else f"{year}-{month:02d}"
+        target = args.dir / f"{prefix}{P.FILE_SUFFIX}"
         BACKUP_DIR.mkdir(parents=True, exist_ok=True)
         if target.exists():
             shutil.copy2(target, BACKUP_DIR / f"{target.stem} {stamp}{target.suffix}")
